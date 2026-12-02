@@ -7,7 +7,6 @@ function App() {
     <BrowserRouter basename="/BGM-Roundtable-and-Awards-2027">
       <Routes>
         <Route path="/" element={<HomePage />} />
-        {/* <Route path="/awards" element={<AwardsPage />} /> */}
         <Route path="/index.html" element={<Navigate to="/" replace />} />
         <Route path="/awards.html" element={<Navigate to="/awards" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
