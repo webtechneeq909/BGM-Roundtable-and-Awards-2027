@@ -4,7 +4,7 @@ import { AwardsPage } from './pages/AwardsPage';
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/BGM-Roundtable-and-Awards-2027">
       <Routes>
         <Route path="/" element={<HomePage />} />
         {/* <Route path="/awards" element={<AwardsPage />} /> */}
