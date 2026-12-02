@@ -6,6 +6,8 @@ import { Header } from './Header';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 
+const SHOW_MAIN_SITE_NAV = false;
+
 export function Layout({ title, children }) {
   const { pathname, hash } = useLocation();
 
@@ -34,7 +36,7 @@ export function Layout({ title, children }) {
   return (
     <div className="app-shell">
       <TopBar />
-      <MainSiteNav />
+      {SHOW_MAIN_SITE_NAV && <MainSiteNav />}
       <Header />
       <Navbar />
       <main>{children}</main>
