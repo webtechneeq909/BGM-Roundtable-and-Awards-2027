@@ -31,6 +31,12 @@ export function HomePage() {
       {/* <PartnersSection /> */}
       {/* <FaqPreviewSection /> */}
       {/* <BottomCtaBanner /> */}
+      <HowItWorksSection />
+      <HowItWorksSection />
+      <HowItWorksSection />
+      <HowItWorksSection />
+      <HowItWorksSection />
+      <HowItWorksSection />
     </Layout>
   );
 }
