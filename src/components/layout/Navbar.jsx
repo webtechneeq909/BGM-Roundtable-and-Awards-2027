@@ -1,0 +1,39 @@
+import { useLocation } from 'react-router-dom';
+import { NAV_LINKS } from '../../data/homeData';
+import { SmartLink } from './SmartLink';
+
+export function Navbar() {
+  const { pathname } = useLocation();
+
+  return (
+    <nav
+      aria-label="Event sections"
+      style={{
+        background: '#0c4a21',
+        position: 'sticky',
+        top: 0,
+        zIndex: 5,
+      }}
+    >
+      <div
+        className="wrap"
+        style={{ display: 'flex', overflowX: 'auto', gap: 0 }}
+      >
+        {NAV_LINKS.map((item) => {
+          const isActive = pathname === item.href;
+
+          return (
+            <SmartLink
+              key={item.href}
+              className={isActive ? 'tab tabon' : 'tab'}
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {item.label}
+            </SmartLink>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
