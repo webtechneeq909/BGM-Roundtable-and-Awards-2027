@@ -79,17 +79,7 @@ export function CategoriesSection() {
             <SmartLink
               key={category.id}
               href={category.href}
-              style={{
-                background: '#ffffff',
-                border: '1px solid #d9d6ca',
-                borderTop: '6px solid #5e7f2e',
-                padding: '28px 24px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '14px',
-                textDecoration: 'none',
-                color: '#1c2a20',
-              }}
+              className="category-card"
             >
               <div
                 style={{
@@ -133,7 +123,8 @@ export function CategoriesSection() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns:
+              'repeat(auto-fit, minmax(min(300px, 100%), 1fr))',
             gap: '16px',
           }}
         >

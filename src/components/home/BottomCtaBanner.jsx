@@ -1,4 +1,5 @@
 import { BOTTOM_CTA_DATA } from '../../data/homeData';
+import { SmartLink } from '../layout/SmartLink';
 
 export function BottomCtaBanner() {
   return (
@@ -25,16 +26,16 @@ export function BottomCtaBanner() {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-          <a className="btn bs" href={BOTTOM_CTA_DATA.primaryHref}>
+          <SmartLink className="btn bs" href={BOTTOM_CTA_DATA.primaryHref}>
             {BOTTOM_CTA_DATA.primaryLabel}
-          </a>
-          <a
+          </SmartLink>
+          <SmartLink
             className="btn bl"
             href={BOTTOM_CTA_DATA.secondaryHref}
             style={{ borderColor: '#1c2a20', color: '#1c2a20' }}
           >
             {BOTTOM_CTA_DATA.secondaryLabel}
-          </a>
+          </SmartLink>
         </div>
       </div>
     </section>

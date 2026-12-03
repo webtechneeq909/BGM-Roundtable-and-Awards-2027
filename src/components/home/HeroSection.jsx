@@ -101,26 +101,9 @@ export function HeroSection() {
 
           <p style={{ margin: 0, maxWidth: '620px' }}>{HERO_DATA.description}</p>
 
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: 0,
-              border: '1px solid #5e7f2e',
-              maxWidth: '640px',
-            }}
-          >
-            {HERO_DATA.details.map((detail, index) => (
-              <div
-                key={detail.label}
-                style={{
-                  padding: '14px 20px',
-                  borderRight:
-                    index < HERO_DATA.details.length - 1
-                      ? '1px solid #5e7f2e'
-                      : undefined,
-                }}
-              >
+          <div className="hero-meta-strip">
+            {HERO_DATA.details.map((detail) => (
+              <div key={detail.label} className="hero-meta-item">
                 <div className="eb" style={{ fontSize: '13px', color: '#c9d48c' }}>
                   {detail.label}
                 </div>
@@ -179,17 +162,7 @@ export function HeroSection() {
               alt={HERO_DATA.imageAlt}
               style={{ width: '100%', display: 'block' }}
             />
-            <div
-              className="chamfer-badge"
-              style={{
-                position: 'absolute',
-                left: '-12px',
-                bottom: '24px',
-                background: '#ffffff',
-                color: '#0c4a21',
-                padding: '16px 20px',
-              }}
-            >
+            <div className="chamfer-badge hero-badge">
               <div
                 style={{
                   fontFamily: 'Oswald, sans-serif',

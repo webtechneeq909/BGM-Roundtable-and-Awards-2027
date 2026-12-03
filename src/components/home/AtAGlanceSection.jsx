@@ -40,17 +40,8 @@ export function AtAGlanceSection() {
                 borderBottom: '1px solid #d9d6ca',
               }}
             >
-              <dt
-                className="eb"
-                style={{
-                  flex: '0 0 180px',
-                  color: '#007a00',
-                  fontSize: '15px',
-                }}
-              >
-                {row.term}
-              </dt>
-              <dd style={{ margin: 0, flex: '1 1 420px' }}>
+              <dt className="eb dl-term">{row.term}</dt>
+              <dd style={{ margin: 0, flex: '1 1 320px', minWidth: 0 }}>
                 {row.description}
                 {row.pendingSuffix && (
                   <span className="pend">{row.pendingSuffix}</span>

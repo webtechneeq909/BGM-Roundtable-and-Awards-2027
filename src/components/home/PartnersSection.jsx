@@ -1,4 +1,5 @@
 import { PARTNERS_DATA } from '../../data/homeData';
+import { SmartLink } from '../layout/SmartLink';
 
 export function PartnersSection() {
   return (
@@ -25,9 +26,9 @@ export function PartnersSection() {
             </h2>
             <p style={{ margin: '12px 0 0 0' }}>{PARTNERS_DATA.description}</p>
           </div>
-          <a className="btn bs" href={PARTNERS_DATA.ctaHref}>
+          <SmartLink className="btn bs" href={PARTNERS_DATA.ctaHref}>
             {PARTNERS_DATA.ctaLabel}
-          </a>
+          </SmartLink>
         </div>
 
         <div

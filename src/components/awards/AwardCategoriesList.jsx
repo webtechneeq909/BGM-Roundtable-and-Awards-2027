@@ -60,15 +60,7 @@ export function AwardCategoriesList() {
               gap: 0,
             }}
           >
-            <div
-              style={{
-                flex: '0 1 340px',
-                minWidth: '260px',
-                minHeight: '280px',
-                position: 'relative',
-                background: '#0c4a21',
-              }}
-            >
+            <div className="award-card-media">
               <img
                 src={category.image}
                 alt={category.imageAlt}
@@ -109,16 +101,7 @@ export function AwardCategoriesList() {
               </div>
             </div>
 
-            <div
-              style={{
-                flex: '1 1 480px',
-                minWidth: 0,
-                padding: '28px 32px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '12px',
-              }}
-            >
+            <div className="award-card-body">
               <h3 className="h3" style={{ fontSize: '28px' }}>
                 {category.title}
               </h3>

@@ -1,4 +1,5 @@
 import { HOW_IT_WORKS_DATA } from '../../data/homeData';
+import { SmartLink } from '../layout/SmartLink';
 
 export function HowItWorksSection() {
   return (
@@ -35,9 +36,9 @@ export function HowItWorksSection() {
             >
               {HOW_IT_WORKS_DATA.guidebookLabel}
             </a>
-            <a className="btn bl" href={HOW_IT_WORKS_DATA.criteriaHref}>
+            <SmartLink className="btn bl" href={HOW_IT_WORKS_DATA.criteriaHref}>
               {HOW_IT_WORKS_DATA.criteriaLabel}
-            </a>
+            </SmartLink>
           </div>
         </div>
 

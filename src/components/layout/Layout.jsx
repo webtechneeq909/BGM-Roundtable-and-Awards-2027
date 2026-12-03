@@ -39,7 +39,9 @@ export function Layout({ title, children }) {
       {SHOW_MAIN_SITE_NAV && <MainSiteNav />}
       <Header />
       <Navbar />
-      <main>{children}</main>
+      <main key={pathname} className="page-transition">
+        {children}
+      </main>
       <Footer />
     </div>
   );

@@ -14,7 +14,7 @@ export const AWARDS_OVERVIEW_DATA = {
   bodyPrefix:
     'Every nomination is read by an independent jury and scored on impact, originality, reach and evidence. ',
   judgingLabel: 'See how judging works',
-  judgingHref: 'jury-and-judging.html',
+  judgingHref: '/jury-and-judging',
   calloutEyebrow: 'For each category winner',
   calloutAmount: '\u20B95 lakh',
   calloutSub: 'Plus a trophy and a citation',
@@ -26,7 +26,7 @@ export const AWARDS_CATEGORIES_SECTION_DATA = {
   intro:
     'Choose one category for each entry. If your work touches several themes, pick the one closest to its main result.',
   ctaLabel: 'Nominate in this category',
-  ctaHref: 'how-to-nominate.html',
+  ctaHref: '/how-to-nominate',
   categories: [
     {
       id: 'smart',
@@ -131,7 +131,7 @@ export const SPECIAL_AWARDS_DATA = {
     description:
       "Celebrating women entrepreneurs and changemakers whose grassroots work has improved cattle care, conservation or rural livelihoods. The short entry takes about 5 minutes, and you're welcome to answer in English, Hindi or Gujarati.",
     ctaLabel: 'Start a short entry',
-    ctaHref: 'nomination-portal.html',
+    ctaHref: '/nomination-portal',
   },
   secondary: [
     {

@@ -1,4 +1,5 @@
 import { FAQ_PREVIEW } from '../../data/homeData';
+import { SmartLink } from '../layout/SmartLink';
 
 export function FaqPreviewSection() {
   return (
@@ -14,13 +15,13 @@ export function FaqPreviewSection() {
           <h2 className="h2" style={{ marginTop: '8px' }}>
             Before you nominate
           </h2>
-          <a
+          <SmartLink
             className="btn bl"
-            href="faqs-and-terms.html"
+            href="/faqs-and-terms"
             style={{ marginTop: '20px' }}
           >
             All FAQs and terms
-          </a>
+          </SmartLink>
         </div>
 
         <div

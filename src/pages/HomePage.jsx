@@ -27,10 +27,10 @@ export function HomePage() {
       <WhyNominateSection />
       <HowItWorksSection />
       <KeyDatesSection />
-      {/* <RoundtableBanner /> */}
-      {/* <PartnersSection /> */}
-      {/* <FaqPreviewSection /> */}
-      {/* <BottomCtaBanner /> */}
+      <RoundtableBanner />
+      <PartnersSection />
+      <FaqPreviewSection />
+      <BottomCtaBanner />
     </Layout>
   );
 }

@@ -1,4 +1,5 @@
 import { ROUNDTABLE_DATA } from '../../data/homeData';
+import { SmartLink } from '../layout/SmartLink';
 
 export function RoundtableBanner() {
   return (
@@ -53,12 +54,12 @@ export function RoundtableBanner() {
               marginTop: '6px',
             }}
           >
-            <a className="btn bp" href={ROUNDTABLE_DATA.inviteHref}>
+            <SmartLink className="btn bp" href={ROUNDTABLE_DATA.inviteHref}>
               {ROUNDTABLE_DATA.inviteLabel}
-            </a>
-            <a className="btn bo" href={ROUNDTABLE_DATA.programmeHref}>
+            </SmartLink>
+            <SmartLink className="btn bo" href={ROUNDTABLE_DATA.programmeHref}>
               {ROUNDTABLE_DATA.programmeLabel}
-            </a>
+            </SmartLink>
           </div>
         </div>
 

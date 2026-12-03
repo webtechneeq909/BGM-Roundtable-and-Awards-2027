@@ -29,15 +29,7 @@ export function WhyNominateSection() {
           <img
             src={WHY_NOMINATE_DATA.imageSrc}
             alt={WHY_NOMINATE_DATA.imageAlt}
-            className="chamfer-lg"
-            style={{
-              flex: '1 1 420px',
-              minWidth: 0,
-              width: '100%',
-              height: '340px',
-              objectFit: 'cover',
-              display: 'block',
-            }}
+            className="chamfer-lg why-photo"
           />
         </div>
 

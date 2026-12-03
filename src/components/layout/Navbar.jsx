@@ -15,12 +15,12 @@ export function Navbar() {
         zIndex: 5,
       }}
     >
-      <div
-        className="wrap"
-        style={{ display: 'flex', overflowX: 'auto', gap: 0 }}
-      >
+      <div className="wrap nav-scroll">
         {NAV_LINKS.map((item) => {
-          const isActive = pathname === item.href;
+          const isActive =
+            pathname === item.href ||
+            (pathname === '/nomination-portal' &&
+              item.href === '/how-to-nominate');
 
           return (
             <SmartLink

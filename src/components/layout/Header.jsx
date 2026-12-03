@@ -28,7 +28,7 @@ export function Header() {
           <img
             src={HEADER_DATA.logoSrc}
             alt={HEADER_DATA.logoAlt}
-            style={{ width: '72px', height: '72px', display: 'block' }}
+            className="header-logo-img"
           />
           <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
             <span
@@ -41,15 +41,7 @@ export function Header() {
             >
               {HEADER_DATA.brandOverline}
             </span>
-            <span
-              style={{
-                fontFamily: 'Oswald, sans-serif',
-                fontSize: '22px',
-                fontWeight: 600,
-                color: '#0c4a21',
-                textTransform: 'uppercase',
-              }}
-            >
+            <span className="header-title-main">
               {HEADER_DATA.brandTitle}
             </span>
             <span
@@ -66,23 +58,16 @@ export function Header() {
           </span>
         </SmartLink>
 
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '12px',
-            alignItems: 'center',
-          }}
-        >
+        <div className="header-actions">
           <span className="eb hidem" style={{ fontSize: '14px', color: '#4f5557' }}>
             {HEADER_DATA.eventMeta}
           </span>
-          <a className="btn bl" href={HEADER_DATA.inviteHref}>
+          <SmartLink className="btn bl" href={HEADER_DATA.inviteHref}>
             {HEADER_DATA.inviteLabel}
-          </a>
-          <a className="btn bp" href={HEADER_DATA.nominateHref}>
+          </SmartLink>
+          <SmartLink className="btn bp" href={HEADER_DATA.nominateHref}>
             {HEADER_DATA.nominateLabel}
-          </a>
+          </SmartLink>
         </div>
       </div>
     </header>

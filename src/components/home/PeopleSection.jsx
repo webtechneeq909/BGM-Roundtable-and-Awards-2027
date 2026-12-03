@@ -1,4 +1,5 @@
 import { JURY_PLACEHOLDERS, SPEAKER_PLACEHOLDERS } from '../../data/homeData';
+import { SmartLink } from '../layout/SmartLink';
 
 function PeopleGrid({ people }) {
   return (
@@ -75,12 +76,12 @@ export function PeopleSection() {
             </p>
           </div>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            <a className="btn bs" href="jury-and-judging.html#jury">
+            <SmartLink className="btn bs" href="/jury-and-judging#jury">
               Meet the jury
-            </a>
-            <a className="btn bl" href="roundtable.html#speakers">
+            </SmartLink>
+            <SmartLink className="btn bl" href="/roundtable#speakers">
               See the speakers
-            </a>
+            </SmartLink>
           </div>
         </div>
 

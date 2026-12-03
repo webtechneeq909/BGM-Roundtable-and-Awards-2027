@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { COUNTDOWN_DATA } from '../../data/homeData';
+import { SmartLink } from '../layout/SmartLink';
 
 const TARGET_TIMESTAMP = Date.parse(COUNTDOWN_DATA.targetIso);
 
@@ -84,9 +85,9 @@ export function CountdownBanner() {
           {COUNTDOWN_DATA.lastDateText}
         </div>
 
-        <a className="btn bs" href={COUNTDOWN_DATA.ctaHref}>
+        <SmartLink className="btn bs" href={COUNTDOWN_DATA.ctaHref}>
           {COUNTDOWN_DATA.ctaLabel}
-        </a>
+        </SmartLink>
       </div>
     </section>
   );

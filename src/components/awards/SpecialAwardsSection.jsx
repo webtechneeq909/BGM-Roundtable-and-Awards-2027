@@ -32,20 +32,13 @@ export function SpecialAwardsSection() {
           <img
             src={featured.imageSrc}
             alt={featured.imageAlt}
-            style={{
-              flex: '0 1 420px',
-              width: '420px',
-              maxWidth: '100%',
-              minHeight: '320px',
-              objectFit: 'cover',
-              display: 'block',
-            }}
+            className="special-award-media"
           />
           <div
+            className="card-pad-form"
             style={{
-              flex: '1 1 420px',
+              flex: '1 1 380px',
               minWidth: 0,
-              padding: '32px',
               display: 'flex',
               flexDirection: 'column',
               gap: '12px',
@@ -69,7 +62,8 @@ export function SpecialAwardsSection() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns:
+              'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
             gap: '16px',
           }}
         >

@@ -76,21 +76,21 @@ export const HEADER_DATA = {
   brandTitle: 'National Cattle & Dairy',
   brandSubtitle: 'Roundtable and Awards 2027',
   eventMeta: '5 Mar 2027 | Mumbai',
-  inviteHref: 'sponsors-and-partners.html#invite',
+  inviteHref: '/sponsors-and-partners#invite',
   inviteLabel: 'Request an invitation',
-  nominateHref: 'how-to-nominate.html',
+  nominateHref: '/how-to-nominate',
   nominateLabel: 'Nominate now',
 };
 
 export const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Awards', href: '/awards' },
-  { label: 'Jury and judging', href: 'jury-and-judging.html' },
-  { label: 'How to nominate', href: 'how-to-nominate.html' },
-  { label: 'Roundtable', href: 'roundtable.html' },
-  { label: 'Sponsors and partners', href: 'sponsors-and-partners.html' },
-  { label: 'FAQs and terms', href: 'faqs-and-terms.html' },
-  { label: 'Contact', href: 'contact.html' },
+  { label: 'Jury and judging', href: '/jury-and-judging' },
+  { label: 'How to nominate', href: '/how-to-nominate' },
+  { label: 'Roundtable', href: '/roundtable' },
+  { label: 'Sponsors and partners', href: '/sponsors-and-partners' },
+  { label: 'FAQs and terms', href: '/faqs-and-terms' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export const HERO_DATA = {
@@ -109,7 +109,7 @@ export const HERO_DATA = {
     { label: 'City', value: 'Mumbai', pending: false },
     { label: 'Venue', value: '[Venue to be announced]', pending: true },
   ],
-  primaryCta: { label: 'Nominate now', href: 'how-to-nominate.html' },
+  primaryCta: { label: 'Nominate now', href: '/how-to-nominate' },
   secondaryCta: { label: 'Explore the categories', href: '/awards' },
   imageSrc: '/images/cow_ring.jpg',
   imageAlt:
@@ -124,7 +124,7 @@ export const COUNTDOWN_DATA = {
   label: 'Nominations close in',
   lastDateText: 'Last date: Saturday, 16 January 2027, 11:59 PM IST',
   ctaLabel: 'Start your nomination',
-  ctaHref: 'how-to-nominate.html',
+  ctaHref: '/how-to-nominate',
 };
 
 export const KEY_STATS = [
@@ -153,7 +153,7 @@ export const ABOUT_DATA = {
       eyebrow: 'The roundtable',
       description: 'Four moderated panels and 25 to 30 invited guests, all in one room.',
       linkLabel: 'Meet the roundtable',
-      linkHref: 'roundtable.html',
+      linkHref: '/roundtable',
       variant: 'white',
     },
     {
@@ -350,7 +350,7 @@ export const HOW_IT_WORKS_DATA = {
   guidebookHref: '#guidebook',
   guidebookLabel: 'Download guidebook',
   guidebookAriaLabel: 'Download the nomination guidebook (PDF, link to follow)',
-  criteriaHref: 'jury-and-judging.html',
+  criteriaHref: '/jury-and-judging',
   criteriaLabel: 'Judging criteria',
   steps: [
     {
@@ -405,9 +405,9 @@ export const ROUNDTABLE_DATA = {
     'Health and Welfare',
     'Sustainable Farm Operations',
   ],
-  inviteHref: 'sponsors-and-partners.html#invite',
+  inviteHref: '/sponsors-and-partners#invite',
   inviteLabel: 'Request an invitation',
-  programmeHref: 'roundtable.html',
+  programmeHref: '/roundtable#programme',
   programmeLabel: 'See the programme',
   imageSrc: '/images/X4_web.jpg',
   imageAlt: 'Red indigenous cows at an Indian gaushala, looking over a feeding wall',
@@ -419,7 +419,7 @@ export const PARTNERS_DATA = {
   description:
     "Organisations that share our care for India's cattle. Six sponsorship options are open, from Title Partner to Outreach Partner.",
   ctaLabel: 'Become a sponsor',
-  ctaHref: 'sponsors-and-partners.html#sponsorship',
+  ctaHref: '/sponsors-and-partners#sponsorship',
   slots: [
     '[Title Partner logo]',
     '[Associate Partner logo]',
@@ -458,9 +458,9 @@ export const BOTTOM_CTA_DATA = {
   description:
     'It takes about 15 minutes. Know someone whose work deserves the spotlight? You can nominate them too.',
   primaryLabel: 'Nominate now',
-  primaryHref: 'how-to-nominate.html',
+  primaryHref: '/how-to-nominate',
   secondaryLabel: 'Register on the portal',
-  secondaryHref: 'nomination-portal.html',
+  secondaryHref: '/nomination-portal',
 };
 
 export const FOOTER_DATA = {
@@ -475,9 +475,9 @@ export const FOOTER_DATA = {
   ],
   exploreLinks: [
     { label: 'Award categories', href: '/awards' },
-    { label: 'Jury and judging', href: 'jury-and-judging.html' },
-    { label: 'The National Roundtable', href: 'roundtable.html' },
-    { label: 'FAQs and terms', href: 'faqs-and-terms.html' },
+    { label: 'Jury and judging', href: '/jury-and-judging' },
+    { label: 'The National Roundtable', href: '/roundtable' },
+    { label: 'FAQs and terms', href: '/faqs-and-terms' },
   ],
   email: 'info@bgmfoundation.org',
   phone: '022-47508002',
