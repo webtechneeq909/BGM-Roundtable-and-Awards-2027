@@ -19,8 +19,8 @@ function App() {
         <Route path="/how-to-nominate" element={<HowToNominatePage />} />
         <Route path="/roundtable" element={<RoundtablePage />} />
         <Route path="/sponsors-and-partners" element={<SponsorsAndPartnersPage />} />
-        {/* <Route path="/faqs-and-terms" element={<FaqsAndTermsPage />} /> */}
-        {/* <Route path="/contact" element={<ContactPage />} /> */}
+        <Route path="/faqs-and-terms" element={<FaqsAndTermsPage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="/nomination-portal" element={<NominationPortalPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

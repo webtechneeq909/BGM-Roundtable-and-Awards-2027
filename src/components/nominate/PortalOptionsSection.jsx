@@ -43,7 +43,7 @@ export function PortalOptionsSection() {
             <SmartLink className="btn bp" href={primaryCard.registerHref}>
               {primaryCard.registerLabel}
             </SmartLink>
-            <a className="btn bl" href={primaryCard.guidebookHref}>
+            <a className="btn bo" href={primaryCard.guidebookHref}>
               {primaryCard.guidebookLabel}
             </a>
             <SmartLink className="btn bo" href={primaryCard.loginHref}>
