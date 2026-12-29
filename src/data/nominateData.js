@@ -16,11 +16,11 @@ export const PORTAL_OPTIONS_DATA = {
     description:
       'Create your free account, choose a category and fill your entry in easy steps. Save a draft and come back any time before 16 January 2027.',
     registerLabel: 'Register now',
-    registerHref: '/nomination-portal',
+    registerHref: '/register',
     guidebookLabel: 'Download guidebook',
     guidebookHref: '#guidebook',
     loginLabel: 'Log in',
-    loginHref: '/nomination-portal',
+    loginHref: '/login',
   },
   shortEntryCard: {
     id: 'grassroots',

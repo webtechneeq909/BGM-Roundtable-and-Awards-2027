@@ -460,7 +460,7 @@ export const BOTTOM_CTA_DATA = {
   primaryLabel: 'Nominate now',
   primaryHref: '/how-to-nominate',
   secondaryLabel: 'Register on the portal',
-  secondaryHref: '/nomination-portal',
+  secondaryHref: '/register',
 };
 
 export const FOOTER_DATA = {

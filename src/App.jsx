@@ -8,6 +8,7 @@ import { SponsorsAndPartnersPage } from './pages/SponsorsAndPartnersPage';
 import { FaqsAndTermsPage } from './pages/FaqsAndTermsPage';
 import { ContactPage } from './pages/ContactPage';
 import { NominationPortalPage } from './pages/NominationPortalPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
 
 function App() {
   return (
@@ -21,7 +22,16 @@ function App() {
         <Route path="/sponsors-and-partners" element={<SponsorsAndPartnersPage />} />
         <Route path="/faqs-and-terms" element={<FaqsAndTermsPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route
+          path="/register"
+          element={<NominationPortalPage authMode="register" />}
+        />
+        <Route
+          path="/login"
+          element={<NominationPortalPage authMode="login" />}
+        />
         <Route path="/nomination-portal" element={<NominationPortalPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

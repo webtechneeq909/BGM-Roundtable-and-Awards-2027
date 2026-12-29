@@ -17,10 +17,13 @@ export function Navbar() {
     >
       <div className="wrap nav-scroll">
         {NAV_LINKS.map((item) => {
+          const isPortalRoute =
+            pathname === '/nomination-portal' ||
+            pathname === '/register' ||
+            pathname === '/login';
           const isActive =
             pathname === item.href ||
-            (pathname === '/nomination-portal' &&
-              item.href === '/how-to-nominate');
+            (isPortalRoute && item.href === '/how-to-nominate');
 
           return (
             <SmartLink
