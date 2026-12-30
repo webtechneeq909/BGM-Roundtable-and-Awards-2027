@@ -263,11 +263,15 @@ export function Step5Review({
     setConfirmOpen(true);
   };
 
-  const handleConfirmSubmit = () => {
+  const handleConfirmSubmit = async () => {
     if (isSubmitting) return;
     setIsSubmitting(true);
-    setConfirmOpen(false);
-    onSubmitConfirmed();
+    try {
+      await onSubmitConfirmed();
+      setConfirmOpen(false);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -655,7 +659,7 @@ export function Step5Review({
                 style={{ border: 0, cursor: canSubmit ? 'pointer' : 'not-allowed' }}
                 onClick={handleOpenConfirm}
               >
-                SUBMIT NOMINATION
+                {isSubmitting ? 'SUBMITTING...' : 'SUBMIT NOMINATION'}
               </button>
             </div>
           </div>
@@ -708,10 +712,15 @@ export function Step5Review({
               <button
                 type="button"
                 className="btn bp"
-                style={{ border: 0, cursor: 'pointer' }}
+                disabled={isSubmitting}
+                style={{
+                  border: 0,
+                  cursor: isSubmitting ? 'wait' : 'pointer',
+                  opacity: isSubmitting ? 0.75 : 1,
+                }}
                 onClick={handleConfirmSubmit}
               >
-                CONFIRM &amp; SUBMIT
+                {isSubmitting ? 'SUBMITTING...' : 'CONFIRM & SUBMIT'}
               </button>
             </div>
           </div>

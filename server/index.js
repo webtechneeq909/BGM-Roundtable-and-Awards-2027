@@ -569,7 +569,17 @@ app.post('/api/nominations/submit', requireAuth, async (req, res, next) => {
       return res.status(400).json({ error: 'Invalid award category.' });
     }
 
-    const existingDoc = await Nomination.findOne({ draftEntryId });
+    const categoryCode =
+      entry_track === 'grassroots' ? 'GWC' : category || 'SCF';
+
+    const [existingDoc, existingCount] = await Promise.all([
+      Nomination.findOne({ draftEntryId }).select('userEmail entryId').lean(),
+      Nomination.countDocuments({
+        status: { $ne: 'Draft saved' },
+        entryId: new RegExp(`^BGM27-${categoryCode}-`),
+      }),
+    ]);
+
     if (existingDoc && existingDoc.userEmail !== userEmail) {
       return res.status(403).json({ error: 'You cannot submit another user’s entry.' });
     }
@@ -581,12 +591,6 @@ app.post('/api/nominations/submit', requireAuth, async (req, res, next) => {
 
     let finalEntryId = existingDoc?.entryId || '';
     if (!finalEntryId) {
-      const categoryCode =
-        entry_track === 'grassroots' ? 'GWC' : category || 'SCF';
-      const existingCount = await Nomination.countDocuments({
-        status: { $ne: 'Draft saved' },
-        entryId: new RegExp(`^BGM27-${categoryCode}-`),
-      });
       const baseSerial = categoryCode === 'GWC' ? 1 : 42;
       const serial = String(baseSerial + existingCount).padStart(4, '0');
       finalEntryId = `BGM27-${categoryCode}-${serial}`;
