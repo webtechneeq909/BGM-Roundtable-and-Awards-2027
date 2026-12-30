@@ -143,6 +143,7 @@ export function Step5Review({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [draftNotice, setDraftNotice] = useState('');
   const [deadlineError, setDeadlineError] = useState('');
+  const [submitError, setSubmitError] = useState('');
 
   const { step2Errors, step3Errors, step4Errors, hasAnyErrors } =
     validateAllBeforeSubmit(formData, savedEntries);
@@ -266,9 +267,14 @@ export function Step5Review({
   const handleConfirmSubmit = async () => {
     if (isSubmitting) return;
     setIsSubmitting(true);
+    setSubmitError('');
     try {
       await onSubmitConfirmed();
       setConfirmOpen(false);
+    } catch (err) {
+      setSubmitError(
+        err.message || 'Submission failed. Please check your connection and try again.'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -693,6 +699,22 @@ export function Step5Review({
               <strong>{categoryInfo.title}</strong> is locked and assigned an
               official BGM 2027 Entry ID.
             </p>
+            {submitError && (
+              <div
+                role="alert"
+                style={{
+                  marginBottom: '16px',
+                  padding: '10px 14px',
+                  background: '#fdecec',
+                  borderLeft: '4px solid #a61b1b',
+                  color: '#7a1414',
+                  fontSize: '14px',
+                  fontWeight: 600,
+                }}
+              >
+                {submitError}
+              </div>
+            )}
             <div
               style={{
                 display: 'flex',

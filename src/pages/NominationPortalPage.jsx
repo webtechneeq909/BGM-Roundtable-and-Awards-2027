@@ -307,9 +307,13 @@ export function NominationPortalPage({ authMode = 'both' }) {
       setSyncError('');
       goToStep(6);
     } catch (err) {
-      setSyncError(
-        err.message || 'Failed to submit nomination to MongoDB. Please try again.'
-      );
+      const msg =
+        err?.status === 401
+          ? 'Your session has expired. Please log in again and resubmit.'
+          : err.message ||
+            'Failed to submit nomination to MongoDB. Please try again.';
+      setSyncError(msg);
+      throw new Error(msg);
     }
   };
 
