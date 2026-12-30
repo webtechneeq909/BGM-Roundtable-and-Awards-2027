@@ -11,6 +11,7 @@ import { Step5Review } from '../components/portal/steps/Step5Review';
 import { Step6Confirmation } from '../components/portal/steps/Step6Confirmation';
 import {
   createInitialFormData,
+  generateUniqueDraftId,
   getCategoryDetails,
 } from '../data/nominationWizardData';
 import '../styles/portal.css';
@@ -60,9 +61,13 @@ export function NominationPortalPage({ authMode = 'both' }) {
     }
     return 1;
   });
-  const [formData, setFormData] = useState(
-    () => initialCache?.formData || createInitialFormData('0042')
-  );
+  const [formData, setFormData] = useState(() => {
+    const cached = initialCache?.formData;
+    if (!cached || cached.draftEntryId === 'BGM27-DRAFT-0042') {
+      return createInitialFormData();
+    }
+    return cached;
+  });
   const formDataRef = useRef(formData);
   const [savedEntries, setSavedEntries] = useState(
     () => initialCache?.savedEntries || []
@@ -252,12 +257,36 @@ export function NominationPortalPage({ authMode = 'both' }) {
   };
 
   const handleLoginSuccess = (matchedUser) => {
+    const prevUserEmail = (user?.acc_email || '').toLowerCase();
+    const nextUserEmail = (matchedUser?.acc_email || '').toLowerCase();
+    const isDifferentUser = prevUserEmail && prevUserEmail !== nextUserEmail;
+    const isLegacyDraftId =
+      formDataRef.current?.draftEntryId === 'BGM27-DRAFT-0042';
+
+    let nextFormData = formDataRef.current;
+    let nextSavedEntries = savedEntries;
+    if (isDifferentUser || isLegacyDraftId) {
+      nextFormData = {
+        ...(isDifferentUser ? createInitialFormData() : formDataRef.current),
+        draftEntryId: generateUniqueDraftId(),
+      };
+      formDataRef.current = nextFormData;
+      setFormData(nextFormData);
+      if (isDifferentUser) {
+        nextSavedEntries = [];
+        setSavedEntries([]);
+      }
+    }
+
     setUser(matchedUser);
     const timeString = formatSavedTime();
     setLastSavedAt(timeString);
+    setSyncError('');
     setCurrentStep(2);
     persistPortalState({
       user: matchedUser,
+      formData: nextFormData,
+      savedEntries: nextSavedEntries,
       currentStep: 2,
       lastSavedAt: timeString,
     });
@@ -274,11 +303,18 @@ export function NominationPortalPage({ authMode = 'both' }) {
     } catch {
       // Proceed with clearing local session even if server is temporarily unreachable
     }
+    const freshEntry = createInitialFormData();
+    formDataRef.current = freshEntry;
+    setFormData(freshEntry);
+    setSavedEntries([]);
     setUser(null);
+    setSyncError('');
     setMyEntriesOpen(false);
     setCurrentStep(1);
     persistPortalState({
       user: null,
+      formData: freshEntry,
+      savedEntries: [],
       currentStep: 1,
     });
     navigate('/login');
@@ -313,13 +349,12 @@ export function NominationPortalPage({ authMode = 'both' }) {
           : err.message ||
             'Failed to submit nomination to MongoDB. Please try again.';
       setSyncError(msg);
-      throw new Error(msg);
+      throw new Error(msg, { cause: err });
     }
   };
 
   const handleStartAnotherEntry = () => {
-    const nextDraftNum = String(42 + savedEntries.length + 1).padStart(4, '0');
-    const freshEntry = createInitialFormData(nextDraftNum);
+    const freshEntry = createInitialFormData();
     formDataRef.current = freshEntry;
     setFormData(freshEntry);
     setMyEntriesOpen(false);

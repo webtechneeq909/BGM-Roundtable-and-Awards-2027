@@ -266,9 +266,20 @@ export const GRASSROOTS_LANGUAGES = [
   { value: 'gu', label: 'ગુજરાતી (Gujarati)' },
 ];
 
-export function createInitialFormData(draftSerial = '0042') {
+export function generateUniqueDraftId() {
+  if (typeof window !== 'undefined' && window.crypto?.randomUUID) {
+    return `BGM27-DRAFT-${window.crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+  }
+  const rand = Math.random().toString(36).slice(2, 10).toUpperCase();
+  const ts = Date.now().toString(36).slice(-4).toUpperCase();
+  return `BGM27-DRAFT-${ts}${rand}`.slice(0, 22);
+}
+
+export function createInitialFormData(draftSerial) {
   return {
-    draftEntryId: `BGM27-DRAFT-${draftSerial}`,
+    draftEntryId: draftSerial
+      ? `BGM27-DRAFT-${draftSerial}`
+      : generateUniqueDraftId(),
     entry_track: 'main',
     nomination_type: 'self',
     category: '',
