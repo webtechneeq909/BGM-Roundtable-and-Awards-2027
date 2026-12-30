@@ -32,6 +32,12 @@ const nominationSchema = new mongoose.Schema(
     },
     lastEditedStep: { type: Number, default: 2, min: 1, max: 6 },
     submittedAtIst: { type: String, default: '' },
+    scores: {
+      impact: { type: Number, default: 0, min: 0, max: 40 },
+      originality: { type: Number, default: 0, min: 0, max: 25 },
+      scale: { type: Number, default: 0, min: 0, max: 20 },
+      evidence: { type: Number, default: 0, min: 0, max: 15 },
+    },
     formData: { type: mongoose.Schema.Types.Mixed, default: {} },
   },
   { timestamps: true }

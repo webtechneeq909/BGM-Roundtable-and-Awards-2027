@@ -76,3 +76,16 @@ export function requireAuth(req, res, next) {
     });
   }
 }
+
+export function requireRole(...allowedRoles) {
+  return (req, res, next) => {
+    requireAuth(req, res, () => {
+      if (!allowedRoles.includes(req.auth.role)) {
+        return res.status(403).json({
+          error: 'Access denied. You do not have permission for this action.',
+        });
+      }
+      return next();
+    });
+  };
+}

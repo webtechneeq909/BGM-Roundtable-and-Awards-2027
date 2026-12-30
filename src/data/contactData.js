@@ -3,7 +3,7 @@ export const CONTACT_HERO_DATA = {
   eyebrow: 'Contact us',
   heading: 'Contact the Roundtable and Awards team',
   lead: "Questions about nominating, invitations or partnering? Write to us and we'll reply within two working days.",
-  imageSrc: '/images/X4_web.jpg',
+  imageSrc: `${import.meta.env.BASE_URL}images/X4_web.jpg`,
   imageAlt: 'Red indigenous cows at a gaushala feeding wall',
   circleRadii: [300, 260, 220, 180, 140],
   accentRadius: 220,

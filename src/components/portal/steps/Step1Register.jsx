@@ -19,6 +19,7 @@ import {
   apiLoginUser,
   apiRegisterUser,
 } from '../../../utils/portalApi';
+import { BASE_PATH } from '../../../utils/appPaths';
 import { NeedHelpSidebar } from '../NeedHelpSidebar';
 
 const INITIAL_REG_FORM = {
@@ -340,7 +341,7 @@ export function Step1Register({
       return;
     }
 
-    const resetLink = `${window.location.origin}/reset-password?token=${encodeURIComponent(
+    const resetLink = `${window.location.origin}${BASE_PATH}/reset-password?token=${encodeURIComponent(
       token
     )}&email=${encodeURIComponent(matched.acc_email)}`;
 

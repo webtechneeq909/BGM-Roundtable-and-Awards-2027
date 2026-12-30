@@ -3,7 +3,7 @@ export const FAQS_HERO_DATA = {
   eyebrow: 'Help',
   heading: 'Frequently asked questions',
   lead: "Quick answers to the questions nominees ask most. Can't find yours? Write to us at info@bgmfoundation.org and we'll be glad to help.",
-  imageSrc: '/images/P10_web.jpg',
+  imageSrc: `${import.meta.env.BASE_URL}images/P10_web.jpg`,
   imageAlt: 'A young calf looking curiously into the camera',
   circleRadii: [300, 260, 220, 180, 140],
   accentRadius: 220,

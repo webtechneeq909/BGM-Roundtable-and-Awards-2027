@@ -3,7 +3,7 @@ export const ROUNDTABLE_HERO_DATA = {
   eyebrow: 'By invitation | Mumbai',
   heading: 'The National Cattle and Dairy Roundtable 2027',
   lead: "A one-day conversation on the care of India's cattle, bringing research, industry, policy and the field to one table on Friday, 5 March 2027.",
-  imageSrc: '/images/P9_web.jpg',
+  imageSrc: `${import.meta.env.BASE_URL}images/P9_web.jpg`,
   imageAlt: 'Two indigenous cows standing together with hills behind them',
   circleRadii: [300, 260, 220, 180, 140],
   accentRadius: 220,

@@ -11,6 +11,7 @@ import path from 'node:path';
 import {
   clearSessionCookie,
   requireAuth,
+  requireRole,
   setSessionCookie,
   signSessionToken,
 } from './auth.js';
@@ -81,13 +82,22 @@ app.use(
       return callback(new Error('CORS origin not allowed.'));
     },
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
 
 app.use(cookieParser());
 app.use(express.json({ limit: '2mb' }));
+
+// Support MilesWeb subfolder hosting whether proxy strips or preserves /nominations
+app.use((req, _res, next) => {
+  if (req.url === '/nominations/api' || req.url.startsWith('/nominations/api/')) {
+    req.url = req.url.slice('/nominations'.length);
+  }
+  next();
+});
+
 app.use('/api', apiLimiter);
 
 function sanitizeUser(user) {
@@ -613,16 +623,132 @@ app.post('/api/nominations/submit', requireAuth, async (req, res, next) => {
   }
 });
 
+// --- Admin Dashboard API ---
+const ALLOWED_ADMIN_STATUSES = new Set([
+  'Draft saved',
+  'Submitted',
+  'Under Screening',
+  'Shortlisted',
+  'Jury Review',
+  'Winner',
+  'Rejected',
+]);
+
+function normalizeAdminStatusInput(raw) {
+  if (raw === 'Draft') return 'Draft saved';
+  if (raw === 'Under Review') return 'Under Screening';
+  return raw;
+}
+
+app.get(
+  '/api/admin/nominations',
+  requireRole('super_admin', 'jury'),
+  async (req, res, next) => {
+    try {
+      const filter =
+        req.auth.role === 'jury' ? { status: { $ne: 'Draft saved' } } : {};
+      const nominations = await Nomination.find(filter)
+        .sort({ updatedAt: -1 })
+        .lean();
+      const emails = [
+        ...new Set(nominations.map((n) => n.userEmail).filter(Boolean)),
+      ];
+      const users = await User.find({ acc_email: { $in: emails } })
+        .select('acc_full_name acc_email acc_mobile acc_organisation verified role')
+        .lean();
+      const userMap = new Map(users.map((u) => [u.acc_email, u]));
+
+      const enriched = nominations.map((nom) => ({
+        ...nom,
+        accountUser: userMap.get(nom.userEmail) || null,
+      }));
+
+      return res.json({ nominations: enriched });
+    } catch (err) {
+      return next(err);
+    }
+  }
+);
+
+app.patch(
+  '/api/admin/nominations/:draftEntryId/status',
+  requireRole('super_admin', 'jury'),
+  async (req, res, next) => {
+    try {
+      const draftEntryId = sanitizeText(req.params.draftEntryId, 64);
+      const mappedStatus = normalizeAdminStatusInput(
+        sanitizeText(req.body?.status, 32)
+      );
+      if (!draftEntryId || !ALLOWED_ADMIN_STATUSES.has(mappedStatus)) {
+        return res.status(400).json({ error: 'Invalid entry ID or status.' });
+      }
+
+      const updated = await Nomination.findOneAndUpdate(
+        { draftEntryId },
+        { $set: { status: mappedStatus } },
+        { returnDocument: 'after' }
+      );
+      if (!updated) {
+        return res.status(404).json({ error: 'Nomination not found.' });
+      }
+
+      return res.json({ nomination: updated });
+    } catch (err) {
+      return next(err);
+    }
+  }
+);
+
+app.patch(
+  '/api/admin/nominations/:draftEntryId/scores',
+  requireRole('super_admin', 'jury'),
+  async (req, res, next) => {
+    try {
+      const draftEntryId = sanitizeText(req.params.draftEntryId, 64);
+      if (!draftEntryId) {
+        return res.status(400).json({ error: 'Invalid entry ID.' });
+      }
+
+      const clamp = (val, max) => {
+        const n = Number(val);
+        return Number.isFinite(n) ? Math.max(0, Math.min(max, Math.round(n))) : 0;
+      };
+
+      const scores = {
+        impact: clamp(req.body?.impact, 40),
+        originality: clamp(req.body?.originality, 25),
+        scale: clamp(req.body?.scale, 20),
+        evidence: clamp(req.body?.evidence, 15),
+      };
+
+      const updated = await Nomination.findOneAndUpdate(
+        { draftEntryId },
+        { $set: { scores } },
+        { returnDocument: 'after' }
+      );
+      if (!updated) {
+        return res.status(404).json({ error: 'Nomination not found.' });
+      }
+
+      return res.json({ nomination: updated });
+    } catch (err) {
+      return next(err);
+    }
+  }
+);
+
 // 404 handler for unknown API routes
 app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'API endpoint not found.' });
 });
 
 // Serve built React frontend (dist/) for single-server MilesWeb hosting
+// Works at BOTH /nominations/ and / regardless of reverse-proxy prefix stripping
 const distDir = path.resolve(process.cwd(), 'dist');
 if (fs.existsSync(distDir)) {
+  app.use('/nominations', express.static(distDir));
   app.use(express.static(distDir));
-  app.get(/^(?!\/api(?:\/|$)).*/, (_req, res) => {
+  app.get(/^(?!\/(?:nominations\/)?api(?:\/|$)).*/, (_req, res) => {
     res.sendFile(path.join(distDir, 'index.html'));
   });
 }

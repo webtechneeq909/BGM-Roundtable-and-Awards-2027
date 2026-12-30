@@ -3,7 +3,7 @@ export const NOMINATE_HERO_DATA = {
   eyebrow: 'Entry guidelines',
   heading: 'How to nominate for the 2027 awards',
   lead: 'Nominating takes about 15 minutes, and you can nominate yourself or someone whose work you admire. Nominations close on Saturday, 16 January 2027, at 11:59 PM IST.',
-  imageSrc: '/images/W8_web.jpg',
+  imageSrc: `${import.meta.env.BASE_URL}images/W8_web.jpg`,
   imageAlt: 'A woman feeding green fodder to her cow at home',
   circleRadii: [300, 260, 220, 180, 140],
   accentRadius: 220,

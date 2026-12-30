@@ -3,7 +3,7 @@ export const AWARDS_HERO_DATA = {
   eyebrow: 'BGM National Cattle and Dairy Awards 2027',
   heading: 'Five award categories, three special awards',
   lead: "Meet the awards that celebrate people and institutions doing good work for India's cattle, from smart farms and fodder security to Gir conservation and humane care.",
-  imageSrc: '/images/X3_web.jpg',
+  imageSrc: `${import.meta.env.BASE_URL}images/X3_web.jpg`,
   imageAlt: 'Gir cattle grazing on a green pasture',
   circleRadii: [300, 260, 220, 180, 140],
   accentRadius: 220,
@@ -37,7 +37,7 @@ export const AWARDS_CATEGORIES_SECTION_DATA = {
       roundtableFocus:
         'AI, robotics and practical technology for reliable, less labour-intensive cattle care.',
       prizeText: '\u20B95 lakh, a trophy and a citation for the winner.',
-      image: '/images/P1_web.jpg',
+      image: `${import.meta.env.BASE_URL}images/P1_web.jpg`,
       imageAlt: 'Cattle of several indigenous breeds in a well-kept farm pen',
       svgRects: [
         { x: 6, y: 6, width: 12, height: 12 },
@@ -56,7 +56,7 @@ export const AWARDS_CATEGORIES_SECTION_DATA = {
       roundtableFocus:
         'Fodder through the year and good feeding for calves, adult, aged and infirm cattle.',
       prizeText: '\u20B95 lakh, a trophy and a citation for the winner.',
-      image: '/images/U3_web.jpg',
+      image: `${import.meta.env.BASE_URL}images/U3_web.jpg`,
       imageAlt: 'Indian cow grazing on green fodder beside a white egret',
       svgPaths: [
         'M12 21V8',
@@ -76,7 +76,7 @@ export const AWARDS_CATEGORIES_SECTION_DATA = {
       roundtableFocus:
         'Protecting Gir and other indigenous breeds through records, genetics and reproductive health.',
       prizeText: '\u20B95 lakh, a trophy and a citation for the winner.',
-      image: '/images/X1_web.jpg',
+      image: `${import.meta.env.BASE_URL}images/X1_web.jpg`,
       imageAlt: 'A herd of Gir cattle grazing on a green pasture',
       svgPaths: [
         'M7 3c0 6 10 6 10 12s-10 4-10 6',
@@ -93,7 +93,7 @@ export const AWARDS_CATEGORIES_SECTION_DATA = {
       roundtableFocus:
         'Prevention, vaccination, early diagnosis, biosecurity and humane care of sick and aged cattle.',
       prizeText: '\u20B95 lakh, a trophy and a citation for the winner.',
-      image: '/images/P3_web.jpg',
+      image: `${import.meta.env.BASE_URL}images/P3_web.jpg`,
       imageAlt: 'A mother cow feeding her calf in an Indian village',
       svgPaths: [
         'M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z',
@@ -108,7 +108,7 @@ export const AWARDS_CATEGORIES_SECTION_DATA = {
       roundtableFocus:
         'Staffing, records, cost, milk handling, and water and energy efficiency on large farms.',
       prizeText: '\u20B95 lakh, a trophy and a citation for the winner.',
-      image: '/images/X4_web.jpg',
+      image: `${import.meta.env.BASE_URL}images/X4_web.jpg`,
       imageAlt: 'Red indigenous cows at a gaushala feeding wall',
       svgPaths: [
         'M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z',
@@ -123,7 +123,7 @@ export const SPECIAL_AWARDS_DATA = {
   heading: 'Three special awards',
   featured: {
     id: 'grassroots',
-    imageSrc: '/images/W8_web.jpg',
+    imageSrc: `${import.meta.env.BASE_URL}images/W8_web.jpg`,
     imageAlt:
       'A woman in a red sari feeding fresh green fodder to her cow outside her village home',
     eyebrow: 'Special award | Separate short form',

@@ -4,7 +4,7 @@ export const SPONSORS_HERO_DATA = {
   eyebrow: 'Partner with us',
   heading: 'Sponsor, partner or request an invitation',
   lead: "Put your organisation at the heart of India's national conversation on cattle care. Choose a sponsorship that fits, or request a seat at the Roundtable.",
-  imageSrc: '/images/P8_web.jpg',
+  imageSrc: `${import.meta.env.BASE_URL}images/P8_web.jpg`,
   imageAlt: 'Indigenous cows resting together on a green hillside',
   circleRadii: [300, 260, 220, 180, 140],
   accentRadius: 220,

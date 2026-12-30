@@ -69,7 +69,7 @@ export const MAIN_SITE_LINKS = [
 ];
 
 export const HEADER_DATA = {
-  logoSrc: '/images/logo_tile.png',
+  logoSrc: `${import.meta.env.BASE_URL}images/logo_tile.png`,
   logoAlt: 'BGM Foundation logo',
   homeHref: '/',
   brandOverline: 'BGM',
@@ -111,7 +111,7 @@ export const HERO_DATA = {
   ],
   primaryCta: { label: 'Nominate now', href: '/how-to-nominate' },
   secondaryCta: { label: 'Explore the categories', href: '/awards' },
-  imageSrc: '/images/cow_ring.jpg',
+  imageSrc: `${import.meta.env.BASE_URL}images/cow_ring.jpg`,
   imageAlt:
     'Indigenous grey cow with curved horns, symbol of the BGM National Cattle and Dairy Awards 2027',
   badgeLine1: 'Five categories. Three special awards.',
@@ -319,7 +319,7 @@ export const WHY_NOMINATE_DATA = {
   eyebrow: 'Why nominate',
   heading: 'Good work for cattle deserves to be seen',
   lead: 'Across India, farmers, gaushalas, vets and researchers are quietly changing life for cattle. These awards put their work in the spotlight.',
-  imageSrc: '/images/W1_web.jpg',
+  imageSrc: `${import.meta.env.BASE_URL}images/W1_web.jpg`,
   imageAlt: 'Village women caring for their cow outside a rural home in India',
   pillars: [
     {
@@ -409,7 +409,7 @@ export const ROUNDTABLE_DATA = {
   inviteLabel: 'Request an invitation',
   programmeHref: '/roundtable#programme',
   programmeLabel: 'See the programme',
-  imageSrc: '/images/X4_web.jpg',
+  imageSrc: `${import.meta.env.BASE_URL}images/X4_web.jpg`,
   imageAlt: 'Red indigenous cows at an Indian gaushala, looking over a feeding wall',
 };
 
@@ -464,7 +464,7 @@ export const BOTTOM_CTA_DATA = {
 };
 
 export const FOOTER_DATA = {
-  logoSrc: '/images/logo_tile.png',
+  logoSrc: `${import.meta.env.BASE_URL}images/logo_tile.png`,
   logoAlt: 'BGM Foundation logo',
   aboutText:
     'The BGM National Cattle & Dairy Roundtable and Awards 2027 is the first annual flagship event of BGM Foundation (Bombay Gowrakshak Mandali), Mumbai.',

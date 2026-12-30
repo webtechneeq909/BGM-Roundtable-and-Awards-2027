@@ -9,10 +9,12 @@ import { FaqsAndTermsPage } from './pages/FaqsAndTermsPage';
 import { ContactPage } from './pages/ContactPage';
 import { NominationPortalPage } from './pages/NominationPortalPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
+import { AdminPage } from './pages/AdminPage';
+import { BASE_PATH } from './utils/appPaths';
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={BASE_PATH || '/'}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/awards" element={<AwardsPage />} />
@@ -32,6 +34,8 @@ function App() {
         />
         <Route path="/nomination-portal" element={<NominationPortalPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/admin/entries" element={<AdminPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

@@ -3,7 +3,7 @@ export const JURY_HERO_DATA = {
   eyebrow: 'Jury and judging',
   heading: 'How the awards are judged',
   lead: 'Every eligible entry is read and scored by each jury member on their own, using one 100-point sheet for every category.',
-  imageSrc: '/images/P5_web.jpg',
+  imageSrc: `${import.meta.env.BASE_URL}images/P5_web.jpg`,
   imageAlt: 'Close-up of a calm brown cow with long ears against green foliage',
   circleRadii: [300, 260, 220, 180, 140],
   accentRadius: 220,

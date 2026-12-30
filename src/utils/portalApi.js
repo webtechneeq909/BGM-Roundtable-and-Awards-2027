@@ -1,7 +1,9 @@
+import { API_BASE } from './appPaths';
+
 async function apiRequest(path, options = {}) {
   let response;
   try {
-    response = await fetch(path, {
+    response = await fetch(`${API_BASE}${path.replace(/^\/api/, '')}`, {
       credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
@@ -107,7 +109,7 @@ export async function apiUploadDocuments(fileList) {
 
   let response;
   try {
-    response = await fetch('/api/uploads', {
+    response = await fetch(`${API_BASE}/uploads`, {
       method: 'POST',
       credentials: 'include',
       body: formData,
@@ -138,4 +140,28 @@ export function apiDeleteDocument(storedName) {
   return apiRequest(`/api/uploads/${encodeURIComponent(storedName)}`, {
     method: 'DELETE',
   });
+}
+
+export function apiAdminFetchNominations() {
+  return apiRequest('/api/admin/nominations');
+}
+
+export function apiAdminUpdateStatus(draftEntryId, status) {
+  return apiRequest(
+    `/api/admin/nominations/${encodeURIComponent(draftEntryId)}/status`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    }
+  );
+}
+
+export function apiAdminUpdateScores(draftEntryId, scores) {
+  return apiRequest(
+    `/api/admin/nominations/${encodeURIComponent(draftEntryId)}/scores`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify(scores),
+    }
+  );
 }
