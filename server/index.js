@@ -451,7 +451,16 @@ app.get('/api/uploads/:storedName', requireAuth, async (req, res, next) => {
     }
 
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    return res.download(targetPath, storedName);
+    const ownerDoc = await Nomination.findOne({
+      'formData.doc_files.storedName': storedName,
+    })
+      .select('formData.doc_files')
+      .lean();
+    const matchedMeta = ownerDoc?.formData?.doc_files?.find(
+      (f) => f.storedName === storedName
+    );
+    const downloadName = sanitizeFileName(matchedMeta?.name) || storedName;
+    return res.download(targetPath, downloadName);
   } catch (err) {
     return next(err);
   }

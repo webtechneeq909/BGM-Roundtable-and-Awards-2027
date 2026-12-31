@@ -1296,7 +1296,9 @@ export function AllEntries({
     if (!Array.isArray(initialEntries) && target?.draftEntryId) {
       try {
         await apiAdminUpdateStatus(target.draftEntryId, nextStatus);
-        showToast(`Status saved as ${nextStatus} for ${entryId}`);
+        showToast(
+          `Status saved as ${nextStatus} for ${entryId}.\nReturn to All Entries to review.`
+        );
         onAuditLog?.('STATUS_CHANGE', entryId, `Changed status to ${nextStatus}`);
       } catch (err) {
         setEntries((prev) =>
@@ -1325,14 +1327,18 @@ export function AllEntries({
               item.id === entry.id ? { ...item, status: 'Shortlisted' } : item
             )
           );
-          showToast(`Saved (${total}/100) & shortlisted ${entry.id}`);
+          showToast(
+            `Saved (${total}/100) & shortlisted ${entry.id}.\nReturn to All Entries to review.`
+          );
           onAuditLog?.(
             'SCORE_AND_SHORTLIST',
             entry.id,
             `Saved ${total}/100 and shortlisted`
           );
         } else {
-          showToast(`Score saved (${total}/100) in MongoDB for ${entry.id}`);
+          showToast(
+            `Score saved (${total}/100) for ${entry.id}.\nReturn to All Entries to review.`
+          );
           onAuditLog?.(
             'SCORE_SAVE',
             entry.id,
@@ -2662,11 +2668,11 @@ export function AllEntries({
                               {file.url ? (
                                 <a
                                   href={file.url}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="rounded border border-[#E5E2D9] bg-white px-2.5 py-1 text-xs font-semibold text-[#14452F] hover:bg-[#F4F2EC]"
+                                  download={file.name}
+                                  className="inline-flex items-center gap-1 rounded border border-[#E5E2D9] bg-white px-2.5 py-1 text-xs font-semibold text-[#14452F] hover:bg-[#F4F2EC]"
                                 >
-                                  View / Download
+                                  <Download className="h-3.5 w-3.5" />
+                                  Download
                                 </a>
                               ) : (
                                 <button
@@ -2932,7 +2938,7 @@ export function AllEntries({
           className="fixed top-5 right-5 z-[60] flex max-w-md items-center gap-2.5 rounded-lg border border-[#236B4B] bg-[#14452F] px-4 py-3 text-sm font-medium text-white shadow-xl"
         >
           <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-400" />
-          <span>{toast}</span>
+          <span className="whitespace-pre-line leading-snug">{toast}</span>
         </div>
       )}
     </div>
