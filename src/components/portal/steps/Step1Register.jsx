@@ -124,15 +124,28 @@ export function Step1Register({
         setOtpBanner(
           `A 6-digit verification code has been emailed to ${targetEmail} (valid for 10 minutes).`
         );
-      } else {
+      } else if (import.meta.env.DEV) {
         setOtpBanner(
           `A 6-digit verification code has been sent to ${targetEmail} (valid for 10 minutes). Demo code: ${code}`
         );
+      } else {
+        setOtpBanner(
+          'Email verification service is temporarily unavailable. Please try again in a moment.'
+        );
+        return false;
       }
+      return true;
     } catch {
+      if (import.meta.env.DEV) {
+        setOtpBanner(
+          `Email service could not be reached. Use verification code ${code} for ${targetEmail} (demo fallback).`
+        );
+        return true;
+      }
       setOtpBanner(
-        `Email service could not be reached. Use verification code ${code} for ${targetEmail} (demo fallback).`
+        'Could not send the verification email right now. Please check your email address or try again in a moment.'
       );
+      return false;
     }
   };
 
@@ -357,19 +370,28 @@ export function Step1Register({
           type: 'success',
           message: `Password reset link sent to ${matched.acc_email}. Please check your inbox (valid for 1 hour).`,
         });
-      } else {
+      } else if (import.meta.env.DEV) {
         setResetDemoLink(resetLink);
         setResetStatus({
           type: 'success',
           message: `Demo reset link ready for ${matched.acc_email} (valid for 1 hour).`,
         });
+      } else {
+        setResetStatus({
+          type: 'error',
+          message:
+            'Password reset email service is temporarily unavailable. Please try again shortly.',
+        });
       }
     } catch {
-      setResetDemoLink(resetLink);
+      if (import.meta.env.DEV) {
+        setResetDemoLink(resetLink);
+      }
       setResetStatus({
         type: 'error',
-        message:
-          'Email service could not be reached right now. You can use the fallback reset link below (valid for 1 hour).',
+        message: import.meta.env.DEV
+          ? 'Email service could not be reached right now. You can use the fallback reset link below (valid for 1 hour).'
+          : 'Could not send the password reset email right now. Please try again in a few minutes.',
       });
     } finally {
       setIsSendingResetLink(false);

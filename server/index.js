@@ -33,6 +33,7 @@ import {
   sanitizeFileName,
   sanitizeNominationFormData,
   sanitizeText,
+  uploadLimiter,
 } from './security.js';
 import {
   getUploadDir,
@@ -352,6 +353,7 @@ app.post('/api/auth/reset-password', authLimiter, async (req, res, next) => {
 app.post(
   '/api/uploads',
   requireAuth,
+  uploadLimiter,
   (req, res, next) => {
     uploadMiddleware.array('files', 10)(req, res, (err) => {
       if (err) {
@@ -714,7 +716,7 @@ app.patch(
 
 app.patch(
   '/api/admin/nominations/:draftEntryId/scores',
-  requireRole('super_admin', 'jury'),
+  requireRole('jury'),
   async (req, res, next) => {
     try {
       const draftEntryId = sanitizeText(req.params.draftEntryId, 64);

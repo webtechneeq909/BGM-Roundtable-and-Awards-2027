@@ -52,6 +52,16 @@ export const emailCheckLimiter = rateLimit({
   },
 });
 
+export const uploadLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: {
+    error: 'Too many file uploads. Please wait 15 minutes and try again.',
+  },
+});
+
 export function validateEnv() {
   const uri = process.env.MONGODB_URI;
   if (!uri || typeof uri !== 'string') {
@@ -220,10 +230,25 @@ export function sanitizeNominationFormData(rawFormData) {
     return { valid: false, error: fileCheck.error };
   }
 
+  // Strip control characters and cap oversized free-text strings
+  const cleaned = {};
+  for (const [key, val] of Object.entries(rawFormData)) {
+    if (key === 'doc_files') continue;
+    if (typeof val === 'string') {
+      cleaned[key] = sanitizeText(val, 4000);
+    } else if (Array.isArray(val)) {
+      cleaned[key] = val
+        .slice(0, 50)
+        .map((item) => (typeof item === 'string' ? sanitizeText(item, 200) : item));
+    } else {
+      cleaned[key] = val;
+    }
+  }
+
   return {
     valid: true,
     formData: {
-      ...rawFormData,
+      ...cleaned,
       doc_files: fileCheck.files,
     },
   };

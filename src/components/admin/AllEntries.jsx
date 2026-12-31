@@ -15,8 +15,10 @@ import {
   FileText,
   Filter,
   Link as LinkIcon,
+  Lock,
   LogOut,
   Mail,
+  MessageCircle,
   Phone,
   RefreshCw,
   Search,
@@ -979,6 +981,26 @@ function mapDbNominationToEntry(doc) {
       : '—');
 
   const rawFiles = Array.isArray(f.doc_files) ? f.doc_files : [];
+  const lastEditedStep = Math.min(
+    Math.max(Number(doc?.lastEditedStep || f.lastEditedStep || 2), 1),
+    6
+  );
+  const updatedAtMs = doc?.updatedAt ? Date.parse(doc.updatedAt) : NaN;
+  const daysPending =
+    isDraft && Number.isFinite(updatedAtMs)
+      ? Math.max(0, Math.floor((Date.now() - updatedAtMs) / 864e5))
+      : 0;
+  const lastSavedAtFormatted = Number.isFinite(updatedAtMs)
+    ? new Date(updatedAtMs).toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      }) + ' IST'
+    : '—';
   const docFiles = rawFiles.map((file) => ({
     id: file.id || file.name,
     name: file.name || 'document',
@@ -1014,6 +1036,9 @@ function mapDbNominationToEntry(doc) {
     draftEntryId: doc?.draftEntryId || doc?.entryId || '',
     submittedAt,
     isDraft,
+    lastEditedStep,
+    daysPending,
+    lastSavedAtFormatted,
     track: isGrassroots ? 'Grassroots' : 'Main',
     categoryCode,
     categoryName,
@@ -1218,7 +1243,9 @@ export function AllEntries({
       if (categoryFilter !== 'ALL' && entry.categoryCode !== categoryFilter) {
         return false;
       }
-      if (trackFilter !== 'ALL' && entry.track !== trackFilter) {
+      if (trackFilter === 'Drafts') {
+        if (!entry.isDraft && entry.status !== 'Draft') return false;
+      } else if (trackFilter !== 'ALL' && entry.track !== trackFilter) {
         return false;
       }
       if (statusFilter !== 'ALL' && entry.status !== statusFilter) {
@@ -1474,7 +1501,7 @@ export function AllEntries({
   <p><strong>Files:</strong> ${filesList}</p>
   <p><strong>Folder Link:</strong> ${esc(entry.documents?.folderLink || '—')} | <strong>Video Link:</strong> ${esc(entry.documents?.videoLink || '—')}</p>
 
-  <h2>Jury Rubric Score</h2>
+  <h2>Jury Members Score</h2>
   <div class="score-box">
     Impact: ${entry.scores?.impact || 0}/40 &nbsp;|&nbsp;
     Originality: ${entry.scores?.originality || 0}/25 &nbsp;|&nbsp;
@@ -1578,14 +1605,14 @@ export function AllEntries({
   return (
     <div className="min-h-screen bg-[#F9F8F4] text-[#1C1B18] font-sans antialiased">
       {!selectedEntry ? (
-      <div className="w-full px-4 pt-6 pb-20 sm:px-[40px]">
+      <div className="w-full px-4 pt-4 pb-16 sm:px-[40px]">
         {/* Page Heading & Top Action Toolbar */}
-        <div className="mb-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="mb-3.5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#14452F]">
-                BGM Awards 2027 • Admin Console
-              </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="font-serif text-2xl font-bold tracking-tight text-[#1C1B18]">
+                All Entries
+              </h1>
               {currentAdmin && (
                 <span
                   className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
@@ -1599,11 +1626,8 @@ export function AllEntries({
                 </span>
               )}
             </div>
-            <h1 className="mt-1 font-serif text-2xl font-bold tracking-tight text-[#1C1B18] sm:text-3xl">
-              All Entries
-            </h1>
-            <p className="mt-1 text-sm text-stone-600">
-              Showing{' '}
+            <p className="mt-0.5 text-xs text-stone-500">
+              BGM Awards 2027 Admin Console • Showing{' '}
               <span className="font-semibold text-[#1C1B18]">
                 {filteredEntries.length}
               </span>{' '}
@@ -1668,128 +1692,140 @@ export function AllEntries({
           </div>
         </div>
 
-        {/* Live KPI Summary Cards (4 for Jury — Drafts hidden; 5 for Main Admin) */}
+        {/* Compact Live KPI Summary Cards (4 for Jury — Drafts hidden; 5 for Main Admin) */}
         <div
-          className={`mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 ${
+          className={`mb-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 ${
             isJury ? 'xl:grid-cols-4' : 'xl:grid-cols-5'
           }`}
         >
           {/* Card 1: Total Submitted Entries */}
-          <div className="rounded-xl border border-[#E5E2D9] bg-white p-4 shadow-sm">
-            <div className="flex items-start justify-between gap-2">
-              <div className="text-xs font-medium text-stone-600">
+          <div className="rounded-xl border border-[#E5E2D9] bg-white px-3.5 py-3 shadow-xs">
+            <div className="flex items-center justify-between gap-2">
+              <div className="text-[11px] font-medium text-stone-600">
                 Total Submitted Entries
               </div>
-              <FileText className="h-4 w-4 shrink-0 text-[#14452F]" />
+              <FileText className="h-3.5 w-3.5 shrink-0 text-[#14452F]" />
             </div>
-            <div className="mt-3 flex items-center gap-2">
-              <span className="font-serif text-3xl font-bold leading-none text-[#1C1B18]">
+            <div className="mt-1.5 flex items-center gap-2">
+              <span className="font-serif text-2xl font-bold leading-none text-[#1C1B18]">
                 {kpiStats.submittedCount}
               </span>
-              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
                 Live
               </span>
             </div>
-            <p className="mt-2.5 text-xs text-stone-500">
+            <p className="mt-1 text-[11px] text-stone-500">
               Locked &amp; issued Entry IDs
             </p>
           </div>
 
-          {/* Card 2: Active Drafts (Main Admin only — hidden for Jury) */}
+          {/* Card 2: Active Drafts (Main Admin only — clickable filter) */}
           {!isJury && (
-            <div className="rounded-xl border border-[#E5E2D9] bg-white p-4 shadow-sm">
-              <div className="flex items-start justify-between gap-2">
-                <div className="text-xs font-medium text-stone-600">
+            <button
+              type="button"
+              onClick={() => {
+                setTrackFilter('Drafts');
+                setCategoryFilter('ALL');
+                setStatusFilter('ALL');
+              }}
+              className={`rounded-xl border bg-white px-3.5 py-3 text-left shadow-xs transition-colors hover:border-amber-400 hover:bg-amber-50/30 ${
+                trackFilter === 'Drafts'
+                  ? 'border-amber-500 ring-2 ring-amber-400/30'
+                  : 'border-[#E5E2D9]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-[11px] font-medium text-stone-600">
                   Active Drafts
                 </div>
-                <Clock className="h-4 w-4 shrink-0 text-amber-600" />
+                <Clock className="h-3.5 w-3.5 shrink-0 text-amber-600" />
               </div>
-              <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-serif text-3xl font-bold leading-none text-[#1C1B18]">
+              <div className="mt-1.5 flex items-baseline gap-1.5">
+                <span className="font-serif text-2xl font-bold leading-none text-[#1C1B18]">
                   {kpiStats.draftCount}
                 </span>
-                <span className="text-xs font-medium text-stone-500">
+                <span className="text-[11px] font-medium text-stone-500">
                   in progress
                 </span>
               </div>
-              <p className="mt-2.5 text-xs text-stone-500">
-                Verified accounts, unsubmitted
+              <p className="mt-1 text-[11px] text-stone-500">
+                Click to view &amp; follow up
               </p>
-            </div>
+            </button>
           )}
 
           {/* Card 3: Main Nomination */}
-          <div className="rounded-xl border border-[#E5E2D9] bg-white p-4 shadow-sm">
-            <div className="flex items-start justify-between gap-2">
-              <div className="text-xs font-medium text-stone-600">
+          <div className="rounded-xl border border-[#E5E2D9] bg-white px-3.5 py-3 shadow-xs">
+            <div className="flex items-center justify-between gap-2">
+              <div className="text-[11px] font-medium text-stone-600">
                 Main Nomination
               </div>
-              <Users className="h-4 w-4 shrink-0 text-[#14452F]" />
+              <Users className="h-3.5 w-3.5 shrink-0 text-[#14452F]" />
             </div>
-            <div className="mt-3 flex items-baseline gap-2">
-              <span className="font-serif text-3xl font-bold leading-none text-[#14452F]">
+            <div className="mt-1.5 flex items-baseline gap-1.5">
+              <span className="font-serif text-2xl font-bold leading-none text-[#14452F]">
                 {kpiStats.mainCount}
               </span>
-              <span className="text-xs font-medium text-stone-500">
+              <span className="text-[11px] font-medium text-stone-500">
                 ({kpiStats.mainPercent}%)
               </span>
             </div>
-            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-100">
+            <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-stone-100">
               <div
                 className="h-full bg-[#14452F]"
                 style={{ width: `${kpiStats.mainPercent}%` }}
               />
             </div>
-            <p className="mt-2 text-xs text-stone-500">
+            <p className="mt-1 text-[11px] text-stone-500">
               5 core award categories
             </p>
           </div>
 
           {/* Card 4: Grassroots (GWC) */}
-          <div className="rounded-xl border border-[#E5E2D9] bg-white p-4 shadow-sm">
-            <div className="flex items-start justify-between gap-2">
-              <div className="text-xs font-medium text-stone-600">
+          <div className="rounded-xl border border-[#E5E2D9] bg-white px-3.5 py-3 shadow-xs">
+            <div className="flex items-center justify-between gap-2">
+              <div className="text-[11px] font-medium text-stone-600">
                 Grassroots (GWC)
               </div>
-              <Users className="h-4 w-4 shrink-0 text-purple-700" />
+              <Users className="h-3.5 w-3.5 shrink-0 text-purple-700" />
             </div>
-            <div className="mt-3 flex items-baseline gap-2">
-              <span className="font-serif text-3xl font-bold leading-none text-purple-700">
+            <div className="mt-1.5 flex items-baseline gap-1.5">
+              <span className="font-serif text-2xl font-bold leading-none text-purple-700">
                 {kpiStats.grassrootsCount}
               </span>
-              <span className="text-xs font-medium text-stone-500">
+              <span className="text-[11px] font-medium text-stone-500">
                 ({kpiStats.grassrootsPercent}%)
               </span>
             </div>
-            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-purple-100">
+            <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-purple-100">
               <div
                 className="h-full bg-purple-600"
                 style={{ width: `${kpiStats.grassrootsPercent}%` }}
               />
             </div>
-            <p className="mt-2 text-xs text-stone-500">
+            <p className="mt-1 truncate text-[11px] text-stone-500">
               Grassroots &amp; Women Changemakers
             </p>
           </div>
 
           {/* Card 5: Shortlisted / Winners */}
-          <div className="rounded-xl border border-[#E5E2D9] bg-white p-4 shadow-sm">
-            <div className="flex items-start justify-between gap-2">
-              <div className="text-xs font-medium text-stone-600">
+          <div className="rounded-xl border border-[#E5E2D9] bg-white px-3.5 py-3 shadow-xs">
+            <div className="flex items-center justify-between gap-2">
+              <div className="text-[11px] font-medium text-stone-600">
                 Shortlisted / Winners
               </div>
-              <Trophy className="h-4 w-4 shrink-0 text-amber-600" />
+              <Trophy className="h-3.5 w-3.5 shrink-0 text-amber-600" />
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="font-serif text-3xl font-bold leading-none text-[#1C1B18]">
+            <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <span className="font-serif text-2xl font-bold leading-none text-[#1C1B18]">
                 {kpiStats.shortlistedCount}
               </span>
-              <span className="rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+              <span className="rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">
                 {kpiStats.winnerCount}{' '}
                 {kpiStats.winnerCount === 1 ? 'Winner' : 'Winners'}
               </span>
             </div>
-            <p className="mt-2.5 text-xs text-stone-500">
+            <p className="mt-1 text-[11px] text-stone-500">
               Mumbai Roundtable • 5 Mar 2027
             </p>
           </div>
@@ -1798,9 +1834,9 @@ export function AllEntries({
         {/* Main White Card */}
         <div className="overflow-hidden rounded-xl border border-[#E5E2D9] bg-white shadow-sm">
           {/* Filter Bar */}
-          <div className="border-b border-[#E5E2D9] bg-[#FCFBF9] px-4 py-4 sm:px-5">
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-              <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="border-b border-[#E5E2D9] bg-[#FCFBF9] px-4 py-2.5 sm:px-5">
+            <div className="flex flex-col gap-2.5 lg:flex-row lg:items-end lg:justify-between">
+              <div className="grid flex-1 grid-cols-1 gap-2.5 sm:grid-cols-3">
                 {/* 1. Track (Main Nomination / Grassroots) */}
                 <label className="flex flex-col gap-1">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-stone-500">
@@ -1812,7 +1848,7 @@ export function AllEntries({
                     onChange={(e) => {
                       const nextTrack = e.target.value;
                       setTrackFilter(nextTrack);
-                      if (nextTrack === 'Grassroots') {
+                      if (nextTrack === 'Grassroots' || nextTrack === 'Drafts') {
                         setCategoryFilter('ALL');
                       }
                     }}
@@ -1822,6 +1858,11 @@ export function AllEntries({
                     <option value="ALL">All Tracks</option>
                     <option value="Main">Main Nomination (5 Categories)</option>
                     <option value="Grassroots">Grassroots &amp; Women (GWC)</option>
+                    {!isJury && (
+                      <option value="Drafts">
+                        Active Drafts ({kpiStats.draftCount})
+                      </option>
+                    )}
                   </select>
                 </label>
 
@@ -1985,8 +2026,31 @@ export function AllEntries({
                           <div className="mt-0.5 text-[11px] text-stone-500">
                             {entry.submittedAt}
                           </div>
-                          {(isDup || (entry.flags && entry.flags.length > 0)) && (
-                            <div className="mt-1.5 flex items-center gap-1.5">
+                          {(entry.isDraft ||
+                            isDup ||
+                            (entry.flags && entry.flags.length > 0)) && (
+                            <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                              {entry.isDraft && (
+                                <>
+                                  <span className="inline-flex items-center gap-1 rounded border border-stone-300 bg-stone-100 px-1.5 py-0.5 text-[10px] font-semibold text-stone-700">
+                                    Step {entry.lastEditedStep || 2}/6
+                                  </span>
+                                  <span
+                                    className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-semibold ${
+                                      entry.daysPending >= 5
+                                        ? 'border-red-200 bg-red-50 text-red-700'
+                                        : entry.daysPending >= 2
+                                          ? 'border-amber-300 bg-amber-50 text-amber-800'
+                                          : 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                                    }`}
+                                  >
+                                    <Clock className="h-2.5 w-2.5" />
+                                    {entry.daysPending === 0
+                                      ? 'Today'
+                                      : `${entry.daysPending}d pending`}
+                                  </span>
+                                </>
+                              )}
                               {isDup && (
                                 <span className="group/tip relative inline-flex">
                                   <span className="inline-flex items-center gap-1 rounded border border-red-200 bg-red-100 px-1.5 py-0.5 text-[10px] font-semibold text-red-800">
@@ -2229,7 +2293,10 @@ export function AllEntries({
                 { id: 'declarations', label: 'Step 5: Declarations & Source' },
                 {
                   id: 'rubric',
-                  label: `Jury Rubric (${getTotalScore(selectedEntry.scores)}/100)`,
+                  label: selectedEntry.isDraft
+                    ? 'Jury Members (Locked)'
+                    : `Jury Members (${getTotalScore(selectedEntry.scores)}/100)`,
+                  locked: selectedEntry.isDraft,
                 },
               ].map((tab) => {
                 const isActive = drawerTab === tab.id;
@@ -2237,13 +2304,24 @@ export function AllEntries({
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setDrawerTab(tab.id)}
-                    className={`shrink-0 border-b-2 px-4 py-3.5 text-sm font-semibold transition-colors ${
-                      isActive
-                        ? 'border-[#14452F] text-[#14452F]'
-                        : 'border-transparent text-stone-500 hover:text-stone-800'
+                    onClick={() => {
+                      if (tab.locked) {
+                        showToast(
+                          'Jury Members scoring is locked for Draft entries.\nOnce the applicant submits complete details, scoring will unlock.'
+                        );
+                        return;
+                      }
+                      setDrawerTab(tab.id);
+                    }}
+                    className={`inline-flex shrink-0 items-center gap-1.5 border-b-2 px-4 py-3.5 text-sm font-semibold transition-colors ${
+                      tab.locked
+                        ? 'cursor-not-allowed border-transparent text-stone-400 hover:text-stone-500'
+                        : isActive
+                          ? 'border-[#14452F] text-[#14452F]'
+                          : 'border-transparent text-stone-500 hover:text-stone-800'
                     }`}
                   >
+                    {tab.locked && <Lock className="h-3.5 w-3.5" />}
                     {tab.label}
                   </button>
                 );
@@ -2254,6 +2332,89 @@ export function AllEntries({
             <div className="bg-[#F9F8F4] px-5 py-6 sm:px-7">
               {drawerTab === 'details' && (
                 <div className="space-y-4">
+                  {/* Draft Follow-Up Banner (Main Admin — WhatsApp + Call) */}
+                  {selectedEntry.isDraft &&
+                    (() => {
+                      const rawPhone =
+                        selectedEntry.account.mobile &&
+                        selectedEntry.account.mobile !== '—'
+                          ? selectedEntry.account.mobile
+                          : selectedEntry.nominee.mobile &&
+                              selectedEntry.nominee.mobile !== '—'
+                            ? selectedEntry.nominee.mobile
+                            : '';
+                      const cleanDigits = rawPhone.replace(/\D/g, '');
+                      const waNumber =
+                        cleanDigits.length === 10
+                          ? `91${cleanDigits}`
+                          : cleanDigits;
+                      const waMessage = `Hello ${selectedEntry.account.fullName !== '—' ? selectedEntry.account.fullName : selectedEntry.nominee.name}, your BGM National Cattle & Dairy Awards 2027 nomination (${selectedEntry.id}) is currently saved as a draft at Step ${selectedEntry.lastEditedStep || 2} of 6. Please let us know if you need any help completing and submitting it.`;
+                      const waUrl = waNumber
+                        ? `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`
+                        : '';
+
+                      return (
+                        <section className="rounded-xl border border-amber-300 bg-amber-50 p-4">
+                          <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-900">
+                                <Clock className="h-4 w-4 text-amber-600" />
+                                Draft Follow-Up Status
+                              </div>
+                              <p className="mt-1 text-sm text-amber-950">
+                                Stopped at{' '}
+                                <strong>
+                                  Step {selectedEntry.lastEditedStep || 2} of 6
+                                </strong>{' '}
+                                • Last saved:{' '}
+                                <strong>
+                                  {selectedEntry.lastSavedAtFormatted ||
+                                    selectedEntry.submittedAt}
+                                </strong>{' '}
+                                •{' '}
+                                <span
+                                  className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${
+                                    selectedEntry.daysPending >= 5
+                                      ? 'bg-red-100 text-red-800'
+                                      : 'bg-white text-amber-900'
+                                  }`}
+                                >
+                                  {selectedEntry.daysPending === 0
+                                    ? 'Saved today'
+                                    : `${selectedEntry.daysPending} day${selectedEntry.daysPending === 1 ? '' : 's'} pending`}
+                                </span>
+                              </p>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-2">
+                              {rawPhone && (
+                                <a
+                                  href={`tel:${rawPhone.replace(/\s+/g, '')}`}
+                                  style={{ color: '#1c2a20' }}
+                                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3.5 text-xs font-semibold no-underline transition-colors hover:bg-amber-100"
+                                >
+                                  <Phone className="h-3.5 w-3.5" />
+                                  Call
+                                </a>
+                              )}
+                              {waUrl && (
+                                <a
+                                  href={waUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  style={{ color: '#ffffff' }}
+                                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#16A34A] px-3.5 text-xs font-semibold no-underline shadow-xs transition-colors hover:bg-[#15803D]"
+                                >
+                                  <MessageCircle className="h-3.5 w-3.5" />
+                                  WhatsApp Follow-Up
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                        </section>
+                      );
+                    })()}
+
                   {/* Step 1: Account */}
                   <section className="rounded-xl border border-[#E5E2D9] bg-white p-5">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -2817,13 +2978,23 @@ export function AllEntries({
 
               {drawerTab === 'rubric' && (
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between rounded-xl border border-[#E5E2D9] bg-white px-4 py-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E2D9] bg-white px-4 py-3.5">
                     <div>
-                      <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                        Live Jury Rubric Total
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                          Jury Members Score Total
+                        </span>
+                        {!isJury && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-stone-100 px-2.5 py-0.5 text-[11px] font-semibold text-stone-600">
+                            <Lock className="h-3 w-3" />
+                            Read-only (Jury Panel only)
+                          </span>
+                        )}
                       </div>
-                      <p className="text-xs text-stone-500">
-                        Scores sync live with the All Entries table.
+                      <p className="mt-0.5 text-xs text-stone-500">
+                        {isJury
+                          ? 'Scores sync live with the All Entries table.'
+                          : 'View-only access for Main Admin. Only Jury Members can add or update scores.'}
                       </p>
                     </div>
                     <div className="font-serif text-3xl font-bold text-[#14452F]">
@@ -2862,6 +3033,7 @@ export function AllEntries({
                               min={0}
                               max={criterion.max}
                               value={val}
+                              disabled={!isJury}
                               onChange={(e) =>
                                 handleScoreChange(
                                   selectedEntry.id,
@@ -2871,7 +3043,7 @@ export function AllEntries({
                                 )
                               }
                               aria-label={`${criterion.label} score`}
-                              className="w-20 rounded-lg border border-[#E5E2D9] bg-[#FCFBF9] px-2.5 py-1.5 text-center font-mono text-sm font-bold text-[#14452F] focus:border-[#14452F] focus:outline-none focus:ring-2 focus:ring-[#14452F]/20"
+                              className="w-20 rounded-lg border border-[#E5E2D9] bg-[#FCFBF9] px-2.5 py-1.5 text-center font-mono text-sm font-bold text-[#14452F] focus:border-[#14452F] focus:outline-none focus:ring-2 focus:ring-[#14452F]/20 disabled:cursor-not-allowed disabled:bg-stone-100 disabled:text-stone-500"
                             />
                           </div>
 
@@ -2880,6 +3052,7 @@ export function AllEntries({
                             min={0}
                             max={criterion.max}
                             value={val}
+                            disabled={!isJury}
                             onChange={(e) =>
                               handleScoreChange(
                                 selectedEntry.id,
@@ -2889,7 +3062,7 @@ export function AllEntries({
                               )
                             }
                             aria-label={`${criterion.label} slider`}
-                            className="mt-3 w-full cursor-pointer accent-[#14452F]"
+                            className="mt-3 w-full cursor-pointer accent-[#14452F] disabled:cursor-not-allowed disabled:opacity-60"
                           />
                         </div>
                       );
@@ -2899,30 +3072,52 @@ export function AllEntries({
                   <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#E5E2D9] bg-white p-4">
                     <button
                       type="button"
-                      onClick={() => handleDownloadEntryPdf(selectedEntry)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E2D9] bg-[#FCFBF9] px-3.5 py-2 text-xs font-semibold text-stone-800 hover:bg-[#F4F2EC]"
+                      onClick={() => {
+                        if (!isJury) {
+                          showToast(
+                            'Download Entry PDF is restricted to Jury Members.\nMain Admin has view-only access in this tab.'
+                          );
+                          return;
+                        }
+                        handleDownloadEntryPdf(selectedEntry);
+                      }}
+                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold ${
+                        isJury
+                          ? 'border-[#E5E2D9] bg-[#FCFBF9] text-stone-800 hover:bg-[#F4F2EC]'
+                          : 'cursor-not-allowed border-stone-200 bg-stone-100 text-stone-400'
+                      }`}
                     >
-                      <Download className="h-3.5 w-3.5" />
+                      {isJury ? (
+                        <Download className="h-3.5 w-3.5" />
+                      ) : (
+                        <Lock className="h-3.5 w-3.5" />
+                      )}
                       Download Entry PDF
                     </button>
 
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleSaveScore(selectedEntry, false)}
-                        className="rounded-lg border border-[#14452F] bg-white px-4 py-2 text-xs font-semibold text-[#14452F] hover:bg-[#F4F2EC]"
-                      >
-                        Save Score
-                      </button>
+                    {isJury ? (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleSaveScore(selectedEntry, false)}
+                          className="rounded-lg border border-[#14452F] bg-white px-4 py-2 text-xs font-semibold text-[#14452F] hover:bg-[#F4F2EC]"
+                        >
+                          Save Score
+                        </button>
 
-                      <button
-                        type="button"
-                        onClick={() => handleSaveScore(selectedEntry, true)}
-                        className="rounded-lg bg-[#14452F] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1B5E20]"
-                      >
-                        Save & Shortlist
-                      </button>
-                    </div>
+                        <button
+                          type="button"
+                          onClick={() => handleSaveScore(selectedEntry, true)}
+                          className="rounded-lg bg-[#14452F] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1B5E20]"
+                        >
+                          Save & Shortlist
+                        </button>
+                      </div>
+                    ) : (
+                      <span className="text-xs font-medium text-stone-500">
+                        Scoring &amp; submission are managed by Jury Members.
+                      </span>
+                    )}
                   </div>
                 </div>
               )}
